@@ -48,12 +48,19 @@ python -m pip install -e ".[dev]"
 
 dosllm train --data data/seed_pt.txt --steps 1000
 dosllm generate --checkpoint artifacts/checkpoint.pt --prompt "A inteligência artificial"
-dosllm export --checkpoint artifacts/checkpoint.pt --out artifacts/dosllm-int8\ndosllm models import artifacts/checkpoint.pt --id general-pt\ndosllm models list\ndosllm desktop
+dosllm export --checkpoint artifacts/checkpoint.pt --out artifacts/dosllm-int8
+dosllm models import artifacts/checkpoint.pt --id general-pt
+dosllm models list
+dosllm desktop
 ```
 
 Smoke test: `python -m dosllm.train --steps 20 --eval-interval 10`.
 
-## Offline desktop use\n\nThe desktop app runs inference locally and does not call an online AI API. Import a compatible checkpoint with `dosllm models import FILE.pt`, then run `dosllm desktop` and select the model. Models are stored under `~/.dosllm/models` (or `%USERPROFILE%\\.dosllm\\models` on Windows); set `DOSLLM_HOME` to move this directory. The app currently requires a trained DOS-LLM checkpoint: the repository seed corpus is a development sample, not a useful pretrained assistant. First launch and model generation work offline once Python/PyTorch and a checkpoint are installed.\n\n## Layout
+## Offline desktop use
+
+The desktop app runs inference locally and does not call an online AI API. Import a compatible checkpoint with `dosllm models import FILE.pt`, then run `dosllm desktop` and select the model. Models are stored under `~/.dosllm/models` (or `%USERPROFILE%\\.dosllm\\models` on Windows); set `DOSLLM_HOME` to move this directory. The app currently requires a trained DOS-LLM checkpoint: the repository seed corpus is a development sample, not a useful pretrained assistant. First launch and model generation work offline once Python/PyTorch and a checkpoint are installed.
+
+## Layout
 
 - `src/dosllm/`: model, training, generation, export
 - `data/`: small documented starter corpus
