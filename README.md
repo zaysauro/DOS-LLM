@@ -36,7 +36,9 @@ This is a byte-level research model, not a modern general-purpose assistant. It 
 
 ## Quick start
 
-Python 3.10+; PyTorch is the training and host-inference dependency.
+See [Installation](docs/INSTALLATION.md) for Windows, macOS, and Linux setup. Python 3.10+ is required for source installs; PyTorch is the training and host-inference dependency.
+
+After installation, use the unified `dosllm` command:
 
 ```bash
 python -m venv .venv
@@ -44,9 +46,9 @@ python -m venv .venv
 # macOS/Linux: source .venv/bin/activate
 python -m pip install -e ".[dev]"
 
-python -m dosllm.train --data data/seed_pt.txt --steps 1000
-python -m dosllm.generate --checkpoint artifacts/checkpoint.pt --prompt "A inteligência artificial"
-python -m dosllm.export --checkpoint artifacts/checkpoint.pt --out artifacts/dosllm-int8
+dosllm train --data data/seed_pt.txt --steps 1000
+dosllm generate --checkpoint artifacts/checkpoint.pt --prompt "A inteligência artificial"
+dosllm export --checkpoint artifacts/checkpoint.pt --out artifacts/dosllm-int8
 ```
 
 Smoke test: `python -m dosllm.train --steps 20 --eval-interval 10`.
