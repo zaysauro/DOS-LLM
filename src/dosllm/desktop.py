@@ -15,7 +15,7 @@ from dosllm.registry import import_checkpoint, list_models, resolve_checkpoint
 class DesktopApp:
     def __init__(self, root: tk.Tk):
         self.root = root
-        root.title("DOS-LLM — Local AI")
+        root.title("DOS-LLM — Offline Text Lab")
         root.geometry("820x620")
         root.minsize(620, 440)
         self.model = None
@@ -33,7 +33,7 @@ class DesktopApp:
         header.pack(fill=tk.X)
         ttk.Label(header, text="DOS-LLM", font=("TkDefaultFont", 18, "bold")).pack(side=tk.LEFT)
         ttk.Button(header, text="Import model…", command=self.import_model).pack(side=tk.RIGHT)
-        ttk.Label(outer, text="Installed model").pack(anchor=tk.W, pady=(14, 3))
+        ttk.Label(outer, text="Installed model").pack(anchor=tk.W, pady=(14, 3))\n        ttk.Label(outer, text="Offline text generation · output continues your prompt; this prototype is not an instruction-tuned assistant.", wraplength=760).pack(anchor=tk.W, pady=(0, 8))
         row = ttk.Frame(outer)
         row.pack(fill=tk.X)
         self.model_box = ttk.Combobox(row, textvariable=self.model_choice, state="readonly")
@@ -120,7 +120,7 @@ class DesktopApp:
             messagebox.showinfo("Select a model", "Import and load a model checkpoint first.")
             return
         self.prompt.delete("1.0", tk.END)
-        self.append("You: " + prompt, "user")
+        self.append("Prompt: " + prompt, "user")
         self.send_button.configure(state=tk.DISABLED)
         self.status.set("Generating locally…")
         model = self.model
@@ -137,7 +137,7 @@ class DesktopApp:
         threading.Thread(target=work, daemon=True).start()
 
     def _answer(self, answer):
-        self.append("DOS-LLM: " + answer, "assistant")
+        self.append("Continuation: " + answer, "assistant")
         self.send_button.configure(state=tk.NORMAL)
         self.status.set(f"Ready · offline · {self.device}")
 
