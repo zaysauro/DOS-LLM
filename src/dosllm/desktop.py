@@ -82,7 +82,7 @@ class DesktopApp:
                 model = load_checkpoint(resolve_checkpoint(record["id"]), self.device)
                 self.root.after(0, lambda: self._loaded(record, model))
             except Exception as exc:
-                self.root.after(0, lambda: self._load_error(str(exc)))
+                self.root.after(0, lambda error=str(exc): self._load_error(error))
         threading.Thread(target=work, daemon=True).start()
 
     def _loaded(self, record, model):
@@ -133,7 +133,7 @@ class DesktopApp:
                 answer = answer[len(prompt):].strip() or "(The model produced no visible continuation.)"
                 self.root.after(0, lambda: self._answer(answer))
             except Exception as exc:
-                self.root.after(0, lambda: self._answer_error(str(exc)))
+                self.root.after(0, lambda error=str(exc): self._answer_error(error))
         threading.Thread(target=work, daemon=True).start()
 
     def _answer(self, answer):
