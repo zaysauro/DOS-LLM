@@ -1,0 +1,3 @@
+# Programming corpus placeholder
+
+This file is a placeholder, not a training corpus. Populate it with original or permissively licensed programming tutorials, API examples, code explanations, and tests. Keep source and license records in data/README.md. Remove this header before training.
