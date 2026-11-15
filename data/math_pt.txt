@@ -1,0 +1,3 @@
+# Mathematics corpus placeholder
+
+This file is a placeholder, not a training corpus. Populate it with original or permissively licensed mathematics explanations, worked examples, definitions, and exercises. Keep source and license records in data/README.md. Remove this header before training.
