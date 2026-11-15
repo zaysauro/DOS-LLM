@@ -29,11 +29,16 @@ def main():
         "architecture": "byte-transformer-v1",
         "config": config.to_dict(),
         "quantization": "symmetric per-tensor signed int8; scale=max(abs(weight))/127",
+        "aliases": {"lm_head.weight": "token_embedding.weight"},
         "tensors": {},
         "warning": "Research export; not yet the final DOS runtime container.",
     }
     total_bytes = 0
     for name, tensor in model.state_dict().items():
+        # The causal mask is a deterministic runtime buffer, not a learned tensor.
+        # The language-model head shares storage with the token embedding.
+        if name.endswith("causal_mask") or name == "lm_head.weight":
+            continue
         if not tensor.is_floating_point():
             continue
         data = tensor.detach().cpu().float().contiguous()
@@ -45,13 +50,16 @@ def main():
         (args.out / filename).write_bytes(payload)
         total_bytes += len(payload)
         manifest["tensors"][name] = {
-            "file": filename, "shape": list(data.shape), "scale": scale,
-            "elements": data.numel(), "bytes": len(payload),
+            "file": filename,
+            "shape": list(data.shape),
+            "scale": scale,
+            "elements": data.numel(),
+            "bytes": len(payload),
         }
 
     manifest["tensor_payload_bytes"] = total_bytes
     (args.out / "manifest.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8"
     )
     print(f"export={args.out} tensor_payload_bytes={total_bytes:,}")
 
