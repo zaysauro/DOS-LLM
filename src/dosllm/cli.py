@@ -8,10 +8,11 @@ import sys
 def main() -> None:
     parser = argparse.ArgumentParser(
         prog="dosllm",
-        description="DOS-LLM: train, generate, and export tiny language models.",
+        description="DOS-LLM: train, run, and manage local language models.",
     )
     parser.add_argument(
-        "command", choices=("train", "generate", "export", "version"),
+        "command",
+        choices=("train", "generate", "export", "models", "desktop", "version"),
         help="operation to run",
     )
     args, remainder = parser.parse_known_args()
@@ -19,6 +20,16 @@ def main() -> None:
     if args.command == "version":
         from dosllm import __version__
         print(f"DOS-LLM {__version__}")
+        return
+
+    if args.command == "desktop":
+        from dosllm.desktop import main as run
+        run()
+        return
+
+    if args.command == "models":
+        from dosllm.models_cli import main as run
+        run(remainder)
         return
 
     if args.command == "train":
