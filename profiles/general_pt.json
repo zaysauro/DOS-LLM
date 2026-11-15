@@ -1,0 +1,8 @@
+{
+  "name": "general-pt",
+  "description": "Portuguese general-purpose language modeling baseline",
+  "data": "data/seed_pt.txt",
+  "output": "artifacts/general-pt/checkpoint.pt",
+  "model": {"block_size": 128, "n_layer": 2, "n_head": 4, "n_embd": 64},
+  "training": {"steps": 2000, "batch_size": 32, "learning_rate": 0.0003, "eval_interval": 100, "seed": 42}
+}
