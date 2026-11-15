@@ -8,18 +8,20 @@ DOS-LLM is one codebase and one inference engine, but it can contain many indepe
 - `code_pt.json`: programming and technical material.
 - `math_pt.json`: mathematics and symbolic notation.
 
-The latter two profiles are templates. Their referenced corpora must be created before training.
+The programming and mathematics corpus files are placeholders. Replace them with sufficiently large, curated, legally usable datasets before training. The trainer rejects corpora that are too small for the configured context.
 
-## Train each model
-
-Use the same training engine with a different dataset and output path:
+## Train by profile
 
 ```bash
-python -m dosllm.train --data data/seed_pt.txt --out artifacts/general-pt/checkpoint.pt --steps 2000
+python -m dosllm.train --profile profiles/general_pt.json
+python -m dosllm.train --profile profiles/code_pt.json
+python -m dosllm.train --profile profiles/math_pt.json
+```
 
-# Once you have populated these corpora with licensed, curated data:
-python -m dosllm.train --data data/code_pt.txt --out artifacts/code-pt/checkpoint.pt --steps 3000
-python -m dosllm.train --data data/math_pt.txt --out artifacts/math-pt/checkpoint.pt --steps 3000
+A command-line option overrides its profile value, for example:
+
+```bash
+python -m dosllm.train --profile profiles/general_pt.json --steps 5000 --width 96
 ```
 
 Export each checkpoint separately:
@@ -30,7 +32,7 @@ python -m dosllm.export --checkpoint artifacts/code-pt/checkpoint.pt --out artif
 python -m dosllm.export --checkpoint artifacts/math-pt/checkpoint.pt --out artifacts/math-pt/int8
 ```
 
-Run a selected model by choosing its checkpoint:
+Generate with the selected model:
 
 ```bash
 python -m dosllm.generate --checkpoint artifacts/general-pt/checkpoint.pt --prompt "Olá"
