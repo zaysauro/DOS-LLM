@@ -32,7 +32,21 @@ The GitHub Actions workflow `.github/workflows/build-binaries.yml` builds standa
 
 Standalone builds bundle PyTorch and can therefore be large. They are convenience builds, not DOS-sized artifacts. macOS builds are not code-signed or notarized in this workflow; Gatekeeper may require the user to approve or remove quarantine according to local policy. Linux binaries should be built and tested against a compatible glibc baseline.
 
-## Launch the desktop app\n\nAfter importing a trained checkpoint, start the offline desktop chat:\n\n```bash\ndosllm models import artifacts/checkpoint.pt --id my-model\ndosllm models list\ndosllm desktop\n```\n\nOn Windows, use the equivalent executable under `.venv\\Scripts\\dosllm.exe`. The desktop interface is built with Tkinter. Some Linux Python distributions package Tkinter separately (for Debian/Ubuntu, install `python3-tk`); on macOS, use a Python distribution that includes Tcl/Tk. The standalone release bundles the GUI runtime where supported.\n\nModels are copied into the local managed directory `~/.dosllm/models` (Windows: `%USERPROFILE%\\.dosllm\\models`). Set `DOSLLM_HOME` before launch to choose another location. Once the checkpoint is imported, local generation does not require network access.\n\n## Run
+## Launch the desktop app
+
+After importing a trained checkpoint, start the offline desktop chat:
+
+```bash
+dosllm models import artifacts/checkpoint.pt --id my-model
+dosllm models list
+dosllm desktop
+```
+
+On Windows, use the equivalent executable under `.venv\\Scripts\\dosllm.exe`. The desktop interface is built with Tkinter. Some Linux Python distributions package Tkinter separately (for Debian/Ubuntu, install `python3-tk`); on macOS, use a Python distribution that includes Tcl/Tk. The standalone release bundles the GUI runtime where supported.
+
+Models are copied into the local managed directory `~/.dosllm/models` (Windows: `%USERPROFILE%\\.dosllm\\models`). Set `DOSLLM_HOME` before launch to choose another location. Once the checkpoint is imported, local generation does not require network access.
+
+## Run
 
 ```bash
 dosllm version
