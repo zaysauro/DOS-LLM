@@ -1,0 +1,28 @@
+DOS-LLM é um projeto experimental de inteligência artificial local.
+Este pequeno modelo aprende a prever o próximo byte de um texto.
+Ele é treinado do zero, sem baixar pesos de outros modelos.
+O treinamento acontece em um computador moderno usando Python e PyTorch.
+Depois do treinamento, os pesos podem ser quantizados para ocupar menos espaço.
+A quantização reduz a precisão numérica e pode diminuir o tamanho do modelo.
+O objetivo é criar um programa capaz de executar inferência sem internet.
+O sistema operacional DOS possui limites severos de memória e processamento.
+Um programa COM tradicional utiliza um segmento de memória de até sessenta e quatro quilobytes.
+Por isso, modelos maiores precisam de uma estratégia diferente de carregamento.
+Em computadores 386 ou superiores, um ambiente DPMI pode oferecer memória estendida.
+O projeto mede tamanho de arquivos, memória residente e velocidade de geração.
+Um disquete de um vírgula quarenta e quatro megabytes é uma meta de distribuição.
+O tamanho do arquivo não é igual à quantidade de memória usada durante a execução.
+Um modelo pequeno não possui a capacidade de um assistente moderno de grande escala.
+Ele aprende padrões estatísticos presentes nos exemplos usados durante o treinamento.
+Uma boa avaliação separa textos de treinamento e textos que o modelo nunca viu.
+Os testes precisam ser repetíveis e registrar a configuração usada.
+O código deve ser simples, documentado e fácil de compilar.
+O runtime futuro será escrito em linguagem C para facilitar a portabilidade.
+O formato binário deverá possuir versão, dimensões, escalas e verificação de integridade.
+O programa deve detectar arquivos inválidos e informar erros sem travar.
+O projeto não depende de serviços em nuvem para gerar texto.
+A privacidade é importante porque os dados permanecem no computador local.
+A engenharia de sistemas exige medir resultados em vez de fazer promessas.
+Uma demonstração funcional é melhor do que uma afirmação sem testes.
+Este texto é material inicial de engenharia e não representa uma base de conhecimento completa.
+DOS-LLM pesquisa como executar modelos de linguagem em hardware limitado.
