@@ -38,7 +38,7 @@ This is a byte-level research model, not a modern general-purpose assistant. It 
 
 See [Installation](docs/INSTALLATION.md) for Windows, macOS, and Linux setup. Python 3.10+ is required for source installs; PyTorch is the training and host-inference dependency.
 
-After installation, use the unified `dosllm` command:
+After installation, open the desktop chat with `dosllm desktop`, or use the unified `dosllm` command in a terminal:
 
 ```bash
 python -m venv .venv
@@ -48,12 +48,12 @@ python -m pip install -e ".[dev]"
 
 dosllm train --data data/seed_pt.txt --steps 1000
 dosllm generate --checkpoint artifacts/checkpoint.pt --prompt "A inteligência artificial"
-dosllm export --checkpoint artifacts/checkpoint.pt --out artifacts/dosllm-int8
+dosllm export --checkpoint artifacts/checkpoint.pt --out artifacts/dosllm-int8\ndosllm models import artifacts/checkpoint.pt --id general-pt\ndosllm models list\ndosllm desktop
 ```
 
 Smoke test: `python -m dosllm.train --steps 20 --eval-interval 10`.
 
-## Layout
+## Offline desktop use\n\nThe desktop app runs inference locally and does not call an online AI API. Import a compatible checkpoint with `dosllm models import FILE.pt`, then run `dosllm desktop` and select the model. Models are stored under `~/.dosllm/models` (or `%USERPROFILE%\\.dosllm\\models` on Windows); set `DOSLLM_HOME` to move this directory. The app currently requires a trained DOS-LLM checkpoint: the repository seed corpus is a development sample, not a useful pretrained assistant. First launch and model generation work offline once Python/PyTorch and a checkpoint are installed.\n\n## Layout
 
 - `src/dosllm/`: model, training, generation, export
 - `data/`: small documented starter corpus
