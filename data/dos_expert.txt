@@ -1,0 +1,3 @@
+# DOS expert corpus placeholder
+
+This file is a placeholder, not a training corpus. Populate it with original or permissively licensed DOS documentation, command references, hardware notes, memory-management explanations, and troubleshooting examples. Record source and license details in data/README.md. Remove this header before training.
