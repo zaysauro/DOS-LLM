@@ -75,17 +75,7 @@ The starter corpus is original project text. Before adding data, record source, 
 
 ## Roadmap
 
-- [x] Project specification and repository structure
-- [x] Small causal Transformer and byte tokenizer (fixed byte mapping)
-- [x] Training, sampling, checkpointing, and INT8 tensor export
-- [ ] Unit tests and reproducible smoke training
-- [ ] Versioned binary model container with checksums
-- [ ] C reference inference on the host
-- [ ] DOS 32-bit/DPMI runtime and OpenWatcom build
-- [ ] DOSBox/QEMU regression suite
-- [ ] Memory, latency, and artifact-size benchmarks
-- [ ] 1.44 MiB release candidate and floppy image
-- [ ] Optional 16-bit constrained demo
+The complete, gated implementation plan is maintained in [ROADMAP.md](ROADMAP.md). The current status is a host-side research prototype; native DOS inference is not yet implemented. The 1.44 MiB distribution size and 16-bit demo remain targets, not achieved results.
 
 ## License
 
