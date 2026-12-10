@@ -23,6 +23,8 @@ class ModelConfig:
             raise ValueError("The initial tokenizer uses exactly 256 byte values.")
         if self.block_size < 2:
             raise ValueError("block_size must be at least 2.")
+        if not 0.0 <= self.dropout < 1.0:
+            raise ValueError("dropout must be in the range [0, 1).")
         if self.n_embd % self.n_head:
             raise ValueError("n_embd must be divisible by n_head.")
         if min(self.n_layer, self.n_head) < 1 or self.n_embd < 4:
@@ -127,9 +129,20 @@ class ByteTransformer(nn.Module):
         self, tokens: torch.Tensor, max_new_tokens: int, temperature: float = 0.8,
         top_k: int = 40,
     ) -> torch.Tensor:
-        if temperature <= 0:
-            raise ValueError("temperature must be greater than zero.")
+        if tokens.ndim != 2 or tokens.shape[1] == 0:
+            raise ValueError("tokens must be a non-empty [batch, sequence] tensor.")
+        if tokens.dtype != torch.long:
+            raise ValueError("tokens must use torch.long dtype.")
+        if tokens.numel() and (tokens.min() < 0 or tokens.max() >= self.config.vocab_size):
+            raise ValueError("token IDs must be within the configured vocabulary.")
+        if max_new_tokens < 0:
+            raise ValueError("max_new_tokens must be non-negative.")
+        if not torch.isfinite(torch.tensor(temperature)) or temperature <= 0:
+            raise ValueError("temperature must be a finite number greater than zero.")
+        if top_k < 0:
+            raise ValueError("top_k must be non-negative (0 disables filtering).")
         self.eval()
+        tokens = tokens.clone()
         for _ in range(max_new_tokens):
             context = tokens[:, -self.config.block_size :]
             logits, _ = self(context)
