@@ -24,6 +24,17 @@ DOS-LLM is a small language-model research project: train a byte-level causal Tr
 - [ ] Native C inference runtime or DOS executable.
 - [ ] Emulator parity, memory, speed, and final media-size evidence.
 
+## Active implementation work
+
+The branch `phase-0/host-stability` currently contains unverified Phase 0 fixes and the first Phase 1 implementation increment:
+
+- Generation input validation and prompt immutability.
+- Training batch boundary correction and strict train/validation separation.
+- INT8 manifest newline correction.
+- DOSLM v1 Python packer, strict reader, CLI commands, format specification, and initial corruption/round-trip tests.
+
+These items remain unchecked in the phase gates until the pull-request CI matrix passes and the implementation is reviewed. The C runtime and DOS runtime have not started.
+
 ## Phase 0 — Stabilize the host implementation
 
 Goal: make Python a trustworthy reference oracle.
