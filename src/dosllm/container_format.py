@@ -95,7 +95,6 @@ def pack_checkpoint(checkpoint_path: Path, output_path: Path) -> dict[str, Any]:
         0,
         len(metadata_bytes),
         len(tensor_records),
-        0,
         len(payload),
         digest,
     )
