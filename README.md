@@ -49,6 +49,8 @@ python -m pip install -e ".[dev]"
 dosllm train --data data/seed_pt.txt --steps 1000
 dosllm generate --checkpoint artifacts/checkpoint.pt --prompt "A inteligência artificial"
 dosllm export --checkpoint artifacts/checkpoint.pt --out artifacts/dosllm-int8
+dosllm pack --checkpoint artifacts/checkpoint.pt --out artifacts/dosllm.doslm
+dosllm pack inspect artifacts/dosllm.doslm
 dosllm models import artifacts/checkpoint.pt --id general-pt
 dosllm models list
 dosllm desktop
