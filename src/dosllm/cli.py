@@ -12,7 +12,7 @@ def main() -> None:
     )
     parser.add_argument(
         "command",
-        choices=("train", "generate", "export", "models", "desktop", "version"),
+        choices=("train", "generate", "export", "pack", "models", "desktop", "version"),
         help="operation to run",
     )
     args, remainder = parser.parse_known_args()
@@ -30,6 +30,12 @@ def main() -> None:
     if args.command == "models":
         from dosllm.models_cli import main as run
         run(remainder)
+        return
+
+    if args.command == "pack":
+        from dosllm.container_format import main as run
+        sys.argv = [f"dosllm {args.command}", *remainder]
+        run()
         return
 
     if args.command == "train":
