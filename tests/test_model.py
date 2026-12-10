@@ -30,3 +30,38 @@ def test_generation_appends_requested_bytes():
 def test_config_rejects_invalid_head_width():
     with pytest.raises(ValueError):
         ByteTransformer(ModelConfig(n_embd=15, n_head=4))
+
+
+def test_generation_does_not_mutate_prompt():
+    model = ByteTransformer(ModelConfig(block_size=8, n_layer=1, n_head=2, n_embd=16))
+    prompt = torch.tensor([[65, 66]], dtype=torch.long)
+    original = prompt.clone()
+    model.generate(prompt, max_new_tokens=2, top_k=5)
+    assert torch.equal(prompt, original)
+
+
+@pytest.mark.parametrize(
+    ("tokens", "kwargs", "message"),
+    [
+        (torch.empty((1, 0), dtype=torch.long), {}, "non-empty"),
+        (torch.tensor([[1.0, 2.0]]), {}, "torch.long"),
+        (torch.tensor([[-1, 2]], dtype=torch.long), {}, "vocabulary"),
+        (torch.tensor([[1, 256]], dtype=torch.long), {}, "vocabulary"),
+        (torch.tensor([[1, 2]], dtype=torch.long), {"max_new_tokens": -1}, "max_new_tokens"),
+        (torch.tensor([[1, 2]], dtype=torch.long), {"temperature": 0}, "temperature"),
+        (torch.tensor([[1, 2]], dtype=torch.long), {"top_k": -1}, "top_k"),
+    ],
+)
+def test_generation_rejects_invalid_inputs(tokens, kwargs, message):
+    model = ByteTransformer(ModelConfig(block_size=8, n_layer=1, n_head=2, n_embd=16))
+    with pytest.raises(ValueError, match=message):
+        model.generate(tokens, max_new_tokens=1, **kwargs)
+
+
+def test_config_rejects_invalid_dropout():
+    with pytest.raises(ValueError, match="dropout"):
+        ByteTransformer(ModelConfig(dropout=1.0))
+
+def test_config_rejects_zero_attention_heads():
+    with pytest.raises(ValueError, match="dimensions"):
+        ByteTransformer(ModelConfig(n_head=0))

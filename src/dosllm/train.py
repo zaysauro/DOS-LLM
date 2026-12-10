@@ -15,7 +15,7 @@ from dosllm.model import ByteTransformer, ModelConfig
 def get_batch(data: torch.Tensor, batch_size: int, block_size: int, device: str):
     if len(data) <= block_size + 1:
         raise ValueError("Training corpus is too small for the selected context length.")
-    starts = torch.randint(len(data) - block_size - 1, (batch_size,))
+    starts = torch.randint(len(data) - block_size, (batch_size,))
     x = torch.stack([data[i : i + block_size] for i in starts])
     y = torch.stack([data[i + 1 : i + block_size + 1] for i in starts])
     return x.to(device), y.to(device)
@@ -86,12 +86,11 @@ def main():
     raw = torch.tensor(list(text.encode("utf-8")), dtype=torch.long)
     if len(raw) < block_size * 2 + 4:
         raise ValueError("Corpus is too small. Add more text before training.")
-    split = max(block_size + 2, int(len(raw) * 0.9))
-    if split >= len(raw) - block_size - 1:
-        split = len(raw)
-        train_data, val_data = raw, raw
-    else:
-        train_data, val_data = raw[:split], raw[split:]
+    minimum_split = block_size + 2
+    split = min(max(minimum_split, int(len(raw) * 0.9)), len(raw) - minimum_split)
+    if split < minimum_split or len(raw) - split < minimum_split:
+        raise ValueError("Corpus must provide at least block_size + 2 bytes for both train and validation.")
+    train_data, val_data = raw[:split], raw[split:]
 
     config = ModelConfig(
         block_size=block_size, n_layer=layers, n_head=heads, n_embd=width
