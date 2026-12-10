@@ -30,7 +30,7 @@ def test_container_round_trip_and_metadata(tmp_path):
 
     assert packed["bytes"] == output.stat().st_size
     assert struct.calcsize("<8sHHIIIQ32s") == 64
-    assert output.read_bytes()[:8] == b"DOSLM\\r\\n\\x1a"
+    assert output.read_bytes()[:8] == b"DOSLM\r\n\x1a"
     assert loaded["metadata"]["format"] == "DOSLM"
     assert loaded["metadata"]["format_version"] == 1
     assert loaded["metadata"]["config"]["vocab_size"] == 256
@@ -86,3 +86,17 @@ def test_container_rejects_unsupported_version(tmp_path):
 
     with pytest.raises(ContainerError, match="version"):
         read_container(output)
+
+
+def test_pack_inspect_cli_dispatch(tmp_path, monkeypatch, capsys):
+    checkpoint = tmp_path / "tiny.pt"
+    output = tmp_path / "tiny.doslm"
+    _checkpoint(checkpoint)
+    pack_checkpoint(checkpoint, output)
+
+    from dosllm.container_format import main
+
+    monkeypatch.setattr("sys.argv", ["dosllm-container", "pack", "inspect", str(output)])
+    main()
+
+    assert "valid DOSLM v1" in capsys.readouterr().out
