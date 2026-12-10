@@ -25,10 +25,10 @@ class ModelConfig:
             raise ValueError("block_size must be at least 2.")
         if not 0.0 <= self.dropout < 1.0:
             raise ValueError("dropout must be in the range [0, 1).")
+        if self.n_layer < 1 or self.n_head < 1 or self.n_embd < 4:
+            raise ValueError("Model dimensions must be positive and non-trivial.")
         if self.n_embd % self.n_head:
             raise ValueError("n_embd must be divisible by n_head.")
-        if min(self.n_layer, self.n_head) < 1 or self.n_embd < 4:
-            raise ValueError("Model dimensions must be positive and non-trivial.")
 
     def to_dict(self) -> dict:
         return asdict(self)
