@@ -116,7 +116,7 @@ def read_container(path: Path) -> dict[str, Any]:
     if len(raw) < HEADER.size:
         raise ContainerError("File is shorter than the DOSLM header.")
 
-    magic, version, header_size, flags, metadata_len, tensor_count, reserved, payload_len, digest = (
+    magic, version, header_size, flags, metadata_len, tensor_count, payload_len, digest = (
         HEADER.unpack_from(raw)
     )
     if magic != MAGIC:
@@ -125,8 +125,8 @@ def read_container(path: Path) -> dict[str, Any]:
         raise ContainerError(f"Unsupported DOSLM format version: {version}.")
     if header_size != HEADER.size:
         raise ContainerError("Unexpected DOSLM header size.")
-    if flags != 0 or reserved != 0:
-        raise ContainerError("Unsupported header flags or non-zero reserved field.")
+    if flags != 0:
+        raise ContainerError("Unsupported non-zero header flags.")
     if metadata_len > MAX_METADATA_BYTES:
         raise ContainerError("Metadata exceeds the format size limit.")
     if tensor_count < 1 or tensor_count > MAX_TENSORS:
