@@ -29,6 +29,8 @@ def test_container_round_trip_and_metadata(tmp_path):
     loaded = read_container(output)
 
     assert packed["bytes"] == output.stat().st_size
+    assert struct.calcsize("<8sHHIIIQ32s") == 64
+    assert output.read_bytes()[:8] == b"DOSLM\\r\\n\\x1a"
     assert loaded["metadata"]["format"] == "DOSLM"
     assert loaded["metadata"]["format_version"] == 1
     assert loaded["metadata"]["config"]["vocab_size"] == 256
