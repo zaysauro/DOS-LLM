@@ -129,8 +129,8 @@ def read_container(path: Path) -> dict[str, Any]:
         raise ContainerError("Unsupported header flags or non-zero reserved field.")
     if metadata_len > MAX_METADATA_BYTES:
         raise ContainerError("Metadata exceeds the format size limit.")
-    if tensor_count > MAX_TENSORS:
-        raise ContainerError("Tensor count exceeds the format limit.")
+    if tensor_count < 1 or tensor_count > MAX_TENSORS:
+        raise ContainerError("Tensor count is outside the supported format limits.")
 
     expected_size = HEADER.size + metadata_len + payload_len
     if expected_size != len(raw):
@@ -189,7 +189,7 @@ def read_container(path: Path) -> dict[str, Any]:
             not isinstance(dim, int) or isinstance(dim, bool) or dim <= 0 for dim in shape
         ):
             raise ContainerError(f"Invalid tensor shape for {name}.")
-        if not isinstance(scale, (int, float)) or not math.isfinite(scale) or scale <= 0:
+        if isinstance(scale, bool) or not isinstance(scale, (int, float)) or not math.isfinite(scale) or scale <= 0:
             raise ContainerError(f"Invalid quantization scale for {name}.")
         if not isinstance(offset, int) or isinstance(offset, bool) or offset != expected_offset:
             raise ContainerError(f"Invalid or non-contiguous tensor offset for {name}.")
