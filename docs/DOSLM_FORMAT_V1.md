@@ -12,9 +12,8 @@ This document specifies the portable model container consumed by host and DOS ru
 | 12 | 4 | u32 | Flags; must be zero in v1 |
 | 16 | 4 | u32 | UTF-8 JSON metadata length |
 | 20 | 4 | u32 | Tensor record count |
-| 24 | 4 | u32 | Reserved; must be zero |
-| 28 | 8 | u64 | Tensor payload length |
-| 36 | 32 | bytes | SHA-256 of metadata bytes concatenated with payload |
+| 24 | 8 | u64 | Tensor payload length |
+| 32 | 32 | bytes | SHA-256 of metadata bytes concatenated with payload |
 
 The header is followed immediately by metadata and then tensor payload. Total file length must equal 64 + metadata_length + payload_length; trailing bytes are invalid.
 
@@ -27,7 +26,7 @@ Each tensor record has name, dtype (int8), shape (positive dimensions), scale (f
 ## Integrity and parser requirements
 
 - Verify SHA-256 before trusting metadata or tensor bytes.
-- Reject unknown versions, non-zero flags/reserved fields, invalid lengths, oversized metadata, duplicate tensor names, invalid shapes/scales, non-contiguous offsets, and unreferenced payload bytes.
+- Reject unknown versions, non-zero flags, invalid lengths, oversized metadata, duplicate tensor names, invalid shapes/scales, non-contiguous offsets, and unreferenced payload bytes.
 - Never allocate based on unchecked dimensions or lengths.
 - Version 1 uses a 16 MiB metadata cap and a 100,000 tensor-record cap.
 - An incompatible change requires a new format version; do not reinterpret v1 fields.
