@@ -61,3 +61,7 @@ def test_generation_rejects_invalid_inputs(tokens, kwargs, message):
 def test_config_rejects_invalid_dropout():
     with pytest.raises(ValueError, match="dropout"):
         ByteTransformer(ModelConfig(dropout=1.0))
+
+def test_config_rejects_zero_attention_heads():
+    with pytest.raises(ValueError, match="dimensions"):
+        ByteTransformer(ModelConfig(n_head=0))
