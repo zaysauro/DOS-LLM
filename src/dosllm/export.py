@@ -59,7 +59,7 @@ def main():
 
     manifest["tensor_payload_bytes"] = total_bytes
     (args.out / "manifest.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8"
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     print(f"export={args.out} tensor_payload_bytes={total_bytes:,}")
 
