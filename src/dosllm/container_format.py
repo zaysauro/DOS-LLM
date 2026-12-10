@@ -215,28 +215,40 @@ def read_container(path: Path) -> dict[str, Any]:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Pack or inspect DOS-LLM binary model containers.")
     sub = parser.add_subparsers(dest="command", required=True)
-    pack = sub.add_parser("pack", help="convert a PyTorch checkpoint into DOSLM v1")
-    pack.add_argument("--checkpoint", type=Path, required=True)
-    pack.add_argument("--out", type=Path, required=True)
+    pack = sub.add_parser("pack", help="convert a checkpoint or inspect a DOSLM file")
+    pack.add_argument("action", nargs="?", choices=("inspect",))
+    pack.add_argument("container", nargs="?", type=Path)
+    pack.add_argument("--checkpoint", type=Path)
+    pack.add_argument("--out", type=Path)
     inspect = sub.add_parser("inspect", help="validate and summarize a DOSLM container")
-    inspect.add_argument("container", type=Path)
+    inspect.add_argument("inspect_container", type=Path)
     args = parser.parse_args()
 
-    if args.command == "pack":
+    if args.command == "pack" and args.action == "inspect":
+        if args.container is None or args.checkpoint is not None or args.out is not None:
+            parser.error("usage: dosllm pack inspect CONTAINER")
+        result = read_container(args.container)
+    elif args.command == "pack":
+        if args.action is not None or args.container is not None:
+            parser.error("unexpected positional argument; use 'pack inspect CONTAINER' to inspect")
+        if args.checkpoint is None or args.out is None:
+            parser.error("pack requires --checkpoint and --out")
         result = pack_checkpoint(args.checkpoint, args.out)
         print(
             f"container={result['path']} bytes={result['bytes']:,} "
             f"tensors={result['tensor_count']} payload_bytes={result['payload_bytes']:,} "
             f"sha256={result['sha256']}"
         )
+        return
     else:
-        result = read_container(args.container)
-        config = result["metadata"]["config"]
-        print(
-            f"valid DOSLM v{FORMAT_VERSION} | tensors={len(result['tensors'])} "
-            f"payload_bytes={result['payload_bytes']:,} config={config} "
-            f"sha256={result['sha256']}"
-        )
+        result = read_container(args.inspect_container)
+
+    config = result["metadata"]["config"]
+    print(
+        f"valid DOSLM v{FORMAT_VERSION} | tensors={len(result['tensors'])} "
+        f"payload_bytes={result['payload_bytes']:,} config={config} "
+        f"sha256={result['sha256']}"
+    )
 
 
 if __name__ == "__main__":
